@@ -123,22 +123,36 @@ async function adminLogin(event) {
 
 async function refreshAdminData() {
   const client = await getSupabase();
+
   const [orders, customers, rates] = await Promise.all([
     client.from("trade_orders").select("id", { count: "exact", head: true }),
     client.from("profiles").select("id", { count: "exact", head: true }),
-    client.from("asset_rates").select("asset,currency,buy_rate,sell_rate,enabled").order("asset")
+    client.from("asset_rates")
+      .select("asset,currency,buy_rate,sell_rate,enabled")
+      .order("asset")
   ]);
-  if (orders.error) throw orders.error;
-  if (customers.error) throw customers.error;
-  if (rates.error) throw rates.error;
-  $("#adminOrdersCount").textContent = orders.count ?? 0;
-  $("#adminCustomersCount").textContent = customers.count ?? 0;
-  const rows = rates.data || [];
-  $("#rateList").innerHTML = rows.length ? rows.map(r =>
-    `<div style="padding:9px 0;border-bottom:1px solid #e5e7eb">
-      <b>${escapeHtml(r.asset)} / ${escapeHtml(r.currency)}</b>
-      <div>Buy: ${Number(r.buy_rate).toLocaleString()} · Sell: ${Number(r.sell_rate).toLocaleString()} · ${r.enabled ? "Enabled" : "Disabled"}</div>
-    </div>`).join("") : "Babu rates tukuna.";
+
+  $("#adminOrdersCount").textContent = orders.error ? "Error" : (orders.count ?? 0);
+  $("#adminCustomersCount").textContent = customers.error ? "Error" : (customers.count ?? 0);
+
+  const rateList = $("#rateList");
+
+  if (rates.error) {
+    rateList.textContent = "Rates error: " + rates.error.message;
+  } else {
+    const rows = rates.data || [];
+    rateList.innerHTML = rows.length
+      ? rows.map(r => `
+        <div style="padding:9px 0;border-bottom:1px solid #e5e7eb">
+          <b>${escapeHtml(r.asset)} / ${escapeHtml(r.currency)}</b>
+          <div>Buy: ${Number(r.buy_rate).toLocaleString()} · Sell: ${Number(r.sell_rate).toLocaleString()} · ${r.enabled ? "Enabled" : "Disabled"}</div>
+        </div>
+      `).join("")
+      : "Babu rates tukuna.";
+  }
+
+  if (orders.error) console.error("Orders:", orders.error);
+  if (customers.error) console.error("Customers:", customers.error);
 }
 
 function escapeHtml(value) {
