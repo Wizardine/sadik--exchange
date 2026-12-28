@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a2d"><title>Sadik Exchange</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brandmark">S</span><span>SADIK <b>EXCHANGE</b></span></a>
+  <nav><a href="#markets">Markets</a><a href="#how">How it works</a><a href="#order">Trade</a></nav>
+  <button class="outline" id="adminOpen">Admin login</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">SIMPLE • TRANSPARENT • RELIABLE</span>
+      <h1>Your crypto.<br><em>Your control.</em></h1>
+      <p>Buy and sell supported digital assets with clear pricing and order tracking.</p>
+      <a class="primary linkbtn" href="#order">Start an order <span>→</span></a>
+      <div class="trust"><span>●</span> Orders reviewed by our team</div>
+    </div>
+    <div class="hero-panel"><div class="panel-head"><span>QUICK ORDER</span><span class="live">● Available</span></div>
+      <label>I'm looking to</label><div class="switch"><button class="active" data-side="buy">Buy crypto</button><button data-side="sell">Sell crypto</button></div>
+      <label for="asset">Select asset</label><select id="asset"><option>USDT</option><option>BTC</option><option>ETH</option><option>PI</option><option>ITL</option><option>MEC</option></select>
+      <label for="currency">Pay / receive currency</label><select id="currency"><option value="NGN">NGN — Nigerian Naira</option><option value="USD">USD — US Dollar</option></select>
+      <label for="amount">Amount</label><input id="amount" type="number" min="0" step="any" placeholder="Enter amount">
+      <div class="estimate"><span>Estimated total</span><strong id="estimate">—</strong></div>
+      <button class="primary full" id="continueOrder">Continue</button>
+      <small>Indicative estimate only. Final rate is confirmed by the exchange.</small>
+    </div>
+  </section>
+  <section class="section" id="markets"><div class="section-title"><div><span class="eyebrow">SUPPORTED ASSETS</span><h2>Markets we support</h2></div><span class="muted">Rates are managed by the admin</span></div>
+    <div class="coins">
+      <article><b class="coin usdt">₮</b><div><strong>USDT</strong><small>Tether</small></div><span>Stablecoin</span></article>
+      <article><b class="coin btc">₿</b><div><strong>BTC</strong><small>Bitcoin</small></div><span>Crypto</span></article>
+      <article><b class="coin eth">◆</b><div><strong>ETH</strong><small>Ethereum</small></div><span>Crypto</span></article>
+      <article><b class="coin pi">π</b><div><strong>PI</strong><small>Pi Network</small></div><span>Crypto</span></article>
+      <article><b class="coin itl">I</b><div><strong>ITL</strong><small>InterLink</small></div><span>Crypto</span></article>
+      <article><b class="coin mec">M</b><div><strong>MEC</strong><small>Meta Earth</small></div><span>Crypto</span></article>
+    </div>
+  </section>
+  <section class="how section" id="how"><span class="eyebrow">HOW IT WORKS</span><h2>Three simple steps</h2><div class="steps"><article><b>01</b><h3>Create your order</h3><p>Choose buy or sell, asset, currency and amount.</p></article><article><b>02</b><h3>Complete verification</h3><p>Submit the required identity details for KYC review.</p></article><article><b>03</b><h3>Track your order</h3><p>Receive an order reference and follow its status.</p></article></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brandmark">S</span><span>SADIK <b>EXCHANGE</b></span></a><span>© <span id="year"></span> Sadik Exchange. Digital asset services involve risk.</span></footer>
+<div class="modal hidden" id="orderModal"><div class="dialog"><button class="x" data-close>×</button><span class="eyebrow">ORDER REQUEST</span><h2>Complete your order</h2><p class="muted">This starter preview does not submit or store real orders yet.</p><form id="orderForm"><label>Full name</label><input required placeholder="Your full name"><label>Email address</label><input required type="email" placeholder="you@example.com"><label>Phone / WhatsApp</label><input required placeholder="+234..."><label>Wallet address (if applicable)</label><input placeholder="Your receiving wallet address"><label><input type="checkbox" required> I understand that KYC approval is required before trading.</label><button class="primary full">Preview order details</button></form><div id="orderResult" class="notice hidden"></div></div></div>
+<div class="modal hidden" id="adminModal"><div class="dialog"><button class="x" data-close>×</button><span class="eyebrow">RESTRICTED AREA</span><h2>Admin dashboard preview</h2><p class="muted">Production admin access must be connected to secure server-side authentication. No password is configured in this demo.</p><div class="stats"><div><small>Pending orders</small><strong>0</strong></div><div><small>Customers</small><strong>0</strong></div><div><small>Trading fee</small><strong>0.5%</strong></div></div><h3>Rate management</h3><p class="muted">Add verified buy/sell rates for NGN and USD in the secure database before accepting orders.</p><button class="outline full" data-close>Close preview</button></div></div>
+<script src="app.js"></script>
+</body></html>
